@@ -151,6 +151,32 @@ function withOverlay(def, overlay = "") {
   return def;
 }
 
+/**
+ * @param {WoodDef} wood
+ * @param {string} modelSuffix
+ */
+function saplingModel(wood, modelSuffix = "") {
+  if (wood.type === "mangrove" && modelSuffix.includes("root")) {
+    return `${wood.type}_sapling_${modelSuffix}`;
+  }
+
+  return `${wood.type}_${modelSuffix}`;
+}
+
+/**
+ * @param {WoodDef} wood
+ * @param {string} modelId
+ */
+function saplingTexture(wood, modelId) {
+  const typeAssetId = wood.resId(wood.typeAsset);
+
+  if (wood.type === "mangrove" && modelId.includes("root")) {
+    return `${typeAssetId}_sapling`;
+  }
+
+  return typeAssetId;
+}
+
 /** @type {TemplateProvider} */
 const build = (T) => ({
   defineFor(wood) {
@@ -235,7 +261,7 @@ const Models = {
   /** @type {SaplingModelTemplateProvider} */
   buildSapling: (templates, defProvider) => ({
     defineFor(wood) {
-      const resolveForWood = (output = "") => `${wood.type}_${output}`;
+      const resolveForWood = (output = "") => saplingModel(wood, output);
 
       templates
         .map(([template, model, idx]) => ({
@@ -394,7 +420,7 @@ export const Templates = {
       baseFile: `models/${template}.json`,
       output: (wood) => `${wood.models(Packs.SAPLINGS)}/block/${model}.json`,
       replacer: (wood) => [
-        { regex: /TEMPLATE_WOOD/g, value: wood.resId(wood.typeAsset) },
+        { regex: /TEMPLATE_WOOD/g, value: saplingTexture(wood, model) },
         { regex: /IDX_1/g, value: combo[1] },
         { regex: /IDX_2/g, value: combo[2] },
         { regex: /IDX/g, value: combo[0] },

@@ -2,7 +2,7 @@
   "parent": "minecraft:block/template_sunken_cross2_corner",
   "render_type": "cutout",
   "textures": {
-    "side1": "minecraft:block/mangrove_roots3",
-    "side2": "minecraft:block/mangrove_roots2"
+    "side1": "minecraft:block/mangrove_sapling_roots2",
+    "side2": "minecraft:block/mangrove_sapling_roots3"
   }
 }

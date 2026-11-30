@@ -397,13 +397,13 @@ export const SpriteMaker = {
       const SAPLING_OUTPUTS = [
         ...TilesSM.map(({ file, pngIdx }) => {
           const src = `${pngIdx}.png`;
-          const dest = `saplings_out/${wood.type}_${file}.png`;
+          const dest = `saplings_out/${saplingModel(wood, file)}.png`;
           execSync(`mv ${tmpDir}/${src} ${tmpDir}/${dest}`);
           return dest;
         }),
 
         ...TilesLG.map(({ file, pngs }) => {
-          const dest = `saplings_out/${wood.type}_${file}.png`;
+          const dest = `saplings_out/${saplingModel(wood, file)}.png`;
           join({ cwd: tmpDir }, pngs, dest, ...MergeOpts);
           return dest;
         }),
@@ -586,4 +586,16 @@ async function filterChangedSprites(tmpDir, destDir, mask = isPNG) {
 /** @param {string} file */
 function isPNG(file) {
   return extname(file) === ".png";
+}
+
+/**
+ * @param {WoodDef} wood
+ * @param {string} spritePart
+ */
+function saplingModel(wood, spritePart = "") {
+  if (wood.type === "mangrove" && spritePart.includes("root")) {
+    return `${wood.type}_sapling_${spritePart}`;
+  }
+
+  return `${wood.type}_${spritePart}`;
 }
