@@ -465,7 +465,7 @@ export const SpriteMaker = {
      * @param {string} tmpDir
      * @param {WoodDef} wood
      */
-    async updateSeedSprites(tmpDir, wood) {
+    updateSeedSprites(tmpDir, wood) {
       clearPNGs(tmpDir);
 
       const spritesPath = `${Ctx.DOWNLOADS}/${Dir.SEED_SPRITES}`;
@@ -482,16 +482,18 @@ export const SpriteMaker = {
 /**
  * @param {string} dir
  * @param {WoodDef} wood
- * @param {object} mapping
+ * @param {Map<string, boolean>} mapping
  */
 function hasSprites(dir, wood, mapping) {
+  if (mapping.get(wood.id) === false) return false;
+
   const filePath = `${dir}/${wood.typeAsset}.png`;
   const exists = existsSync(filePath);
 
   if (exists) return true;
 
-  if (mapping?.[wood.id]) {
-    mapping = { ...mapping, [wood.id]: false };
+  if (mapping.has(wood.id)) {
+    mapping.set(wood.id, false);
   }
 
   return false;

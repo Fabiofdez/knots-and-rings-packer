@@ -446,11 +446,6 @@ export const Templates = {
         { regex: /TEMPLATE_SEED/g, value: wood.seedAsset() },
       ],
     }),
-
-    /* 
-    pack_saplings/assets/knots_and_rings/textures/item/acacia_seeds.png
-    pack_saplings/assets/minecraft/textures/block/acacia_stem_sides.png
-    */
   },
 
   CTM: {

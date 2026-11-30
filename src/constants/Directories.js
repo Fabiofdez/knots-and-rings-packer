@@ -2,6 +2,8 @@ import { Ctx } from "@const/RunContext";
 import { execSync } from "node:child_process";
 import { existsSync } from "node:fs";
 
+let postProcess;
+
 export const Packs = /** @type {const} */ ({
   DEFAULT: "pack_default",
   CTM: "pack_ctm",
@@ -91,18 +93,24 @@ export const Dir = /** @type {const} */ ({
    * @param {(dir: string) => Promise<void>} predicate
    */
   async makeTemp(tmpDir, predicate) {
-    Ctx.PROCESSING = { ...Ctx.PROCESSING, [tmpDir]: true };
+    Ctx.PROCESSING.set(tmpDir, true);
     const absolutePath = `${Ctx.WORK_DIR}/${tmpDir}`;
 
     execSync(`mkdir -p ${absolutePath}`);
     await predicate(absolutePath);
 
-    delete Ctx.PROCESSING[tmpDir];
-    if (!Object.keys(Ctx.PROCESSING).length) Dir.clearTemp();
+    Ctx.PROCESSING.delete(tmpDir);
+    if (!Ctx.PROCESSING.size) Dir.clearTemp();
   },
 
   clearTemp() {
     const tmpPath = `${Ctx.WORK_DIR}/tmp`;
     if (existsSync(tmpPath)) execSync(`rm -r ${tmpPath}`);
+
+    postProcess?.();
   },
+
+  registerPostProcess(predicate = () => {}) {
+    postProcess = predicate;
+  }
 });

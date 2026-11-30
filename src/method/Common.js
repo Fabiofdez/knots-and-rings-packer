@@ -10,7 +10,7 @@ import { execSync } from "child_process";
 export const Common = {
   /** @param {WoodDef} wood */
   markToUpdate(wood) {
-    Ctx.NEW_WOODS = { ...Ctx.NEW_WOODS, [wood.id]: true };
+    Ctx.NEW_WOODS.set(wood.id, true);
   },
 
   /** @param {WoodDef} wood */
@@ -26,7 +26,7 @@ export const Common = {
       await SpriteMaker.COMMON.updateTopSprites(dir, wood);
       SpriteMaker.COMMON.updateLogSideSprites(dir, wood);
 
-      if (!Ctx.NEW_WOODS?.[wood.id]) {
+      if (!Ctx.NEW_WOODS.get(wood.id)) {
         execSync(`rm -rf ${dir}`);
         LOGGER.warn(`Failed to update '${wood.id}' wood type`);
         return;

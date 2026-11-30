@@ -17,7 +17,7 @@ export const Fusion = {
     Dir.makeTemp(`tmp/fusion/${wood.typeAsset}`, async (dir) => {
       if (hasVariants) SpriteMaker.FUSION.updateVariantSprites(dir, wood);
 
-      if (!Ctx.NEW_WOODS?.[wood.id]) return;
+      if (!Ctx.NEW_WOODS.get(wood.id)) return;
 
       await SpriteMaker.FUSION.collectNewAssets(dir, wood);
 

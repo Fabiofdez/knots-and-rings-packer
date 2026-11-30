@@ -17,7 +17,7 @@ export const CTM = {
     Dir.makeTemp(`tmp/ctm/${wood.typeAsset}`, async (dir) => {
       if (hasVariants) await SpriteMaker.CTM.updateVariantSprites(dir, wood);
 
-      if (!Ctx.NEW_WOODS?.[wood.id]) {
+      if (!Ctx.NEW_WOODS.get(wood.id)) {
         removeDirs(wood);
         return;
       }
