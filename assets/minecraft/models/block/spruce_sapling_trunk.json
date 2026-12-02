@@ -1,6 +1,6 @@
 {
 	"parent": "minecraft:block/template_sapling_trunk",
 	"textures": {
-		"log": "minecraft:block/spruce_log"
+		"log": "minecraft:block/spruce_tall_sapling_trunk"
 	}
 }

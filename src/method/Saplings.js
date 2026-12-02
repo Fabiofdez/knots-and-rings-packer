@@ -61,7 +61,7 @@ export const Saplings = {
 
     Dir.makeTemp(`tmp/saplings/${wood.typeAsset}`, async (dir) => {
       await SpriteMaker.SAPLINGS.updateSaplingSprites(dir, wood);
-      await SpriteMaker.SAPLINGS.updateStemSideSprite(dir, wood);
+      await SpriteMaker.SAPLINGS.updateStemSprites(dir, wood);
       SpriteMaker.SAPLINGS.updateSeedSprites(dir, wood);
 
       if (!Ctx.NEW_SAPLINGS.get(wood.id)) {

@@ -431,7 +431,7 @@ export const SpriteMaker = {
      * @param {string} tmpDir
      * @param {WoodDef} wood
      */
-    async updateStemSideSprite(tmpDir, wood) {
+    async updateStemSprites(tmpDir, wood) {
       clearPNGs(tmpDir);
 
       const barkSpritesPath = `${Ctx.DOWNLOADS}/${Dir.DEFAULT_SPRITES}`;
@@ -443,21 +443,41 @@ export const SpriteMaker = {
       const defaultBark = `${barkSpritesPath}/${wood.typeAsset}.png`;
       const defaultTop = `${topSpritesPath}/${wood.typeAsset}.png`;
       const woodTextures = `${wood.textures(Packs.SAPLINGS)}/block`;
-      const outFile = `${wood.type}_stem_sides.png`;
+      const particleFile = `${wood.type}_stem_sides.png`;
 
       crop({ cwd: tmpDir }, defaultBark, "bark.png", "3x12+0+2");
       crop({ cwd: tmpDir }, defaultTop, "inside.png", "3x12+0+2");
 
-      const joinOpts = [tile({ cols: 2 }), geo({ w: 3, h: 12 })];
+      let joinOpts = [tile({ cols: 2 }), geo({ w: 3, h: 12 })];
       join({ cwd: tmpDir }, pngs("bark", "inside"), "joined.png", ...joinOpts);
 
       // prettier-ignore
-      const convOpts = [bg("none"), "-gravity east", "-splice 10x0", border({ y: 2 })];
-      conv({ cwd: tmpDir }, "joined.png", outFile, ...convOpts);
-      cleanDir({ cwd: tmpDir }, outFile);
+      let convOpts = [bg("none"), "-gravity east", "-splice 10x0", border({ y: 2 })];
+      conv({ cwd: tmpDir }, "joined.png", particleFile, ...convOpts);
+
+      const edgeSpritesPath = `${Ctx.DOWNLOADS}/${Dir.EDGE_SPRITES}`;
+      const trunkEdges = `${edgeSpritesPath}/edges-sapling-trunk.png`;
+      const tallTrunkFile = `${wood.type}_tall_sapling_trunk.png`;
+      const giantTrunkFile = `${wood.type}_giant_sapling_trunk.png`;
+
+      crop({ cwd: tmpDir }, trunkEdges, "tall.png", "3x16+0+0");
+      crop({ cwd: tmpDir }, trunkEdges, "giant.png", "4x16+3+0");
+
+      joinOpts = [tile({ rows: 1 }), geo({ w: 3, h: 16 })];
+      join({ cwd: tmpDir }, copy("tall.png", 4), "e_tall.png", ...joinOpts);
+      joinOpts = [tile({ rows: 1 }), geo({ w: 4, h: 16 })];
+      join({ cwd: tmpDir }, copy("giant.png", 4), "e_giant.png", ...joinOpts);
+
+      convOpts = ["e_tall.png", "-compose over", "-composite"];
+      conv({ cwd: tmpDir }, defaultBark, tallTrunkFile, ...convOpts);
+      convOpts = ["e_giant.png", "-compose over", "-composite"];
+      conv({ cwd: tmpDir }, defaultBark, giantTrunkFile, ...convOpts);
+
+      const outFiles = [particleFile, tallTrunkFile, giantTrunkFile];
+      cleanDir({ cwd: tmpDir }, outFiles);
 
       /** @type {typeof isPNG} */
-      const mask = (file) => file === outFile && isPNG(file);
+      const mask = (file) => outFiles.includes(file) && isPNG(file);
       await filterChangedSprites(tmpDir, woodTextures, mask);
     },
 
@@ -511,9 +531,17 @@ function addDefaultSprite(dir, wood) {
   return true;
 }
 
-/** @param {Parameters<typeof execSync>[1]} cmdOpts */
-function cleanDir(cmdOpts, file) {
-  execSync(`find . -maxdepth 1 -type f -not -name ${file} -delete`, cmdOpts);
+/**
+ * @param {Parameters<typeof execSync>[1]} cmdOpts
+ * @param {string | string[]} excluded
+ */
+function cleanDir(cmdOpts, excluded) {
+  const pattern =
+    excluded instanceof Array
+      ? `\\( ${excluded.map((f) => `-name "${f}"`).join(" -or ")} \\)`
+      : `-name "${excluded}"`;
+
+  execSync(`find . -maxdepth 1 -type f -not ${pattern} -delete`, cmdOpts);
 }
 
 function clearPNGs(dir) {
