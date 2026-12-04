@@ -31,16 +31,19 @@ const VANILLA_OVERRIDES = [
   "assets/minecraft/models/block/oak_sapling.json",
   "assets/minecraft/models/block/pale_oak_sapling.json",
   "assets/minecraft/models/block/spruce_sapling.json",
+  "assets/minecraft/models/block/potted_mangrove_propagule.json",
   "assets/minecraft/models/item/mangrove_propagule.json",
   "assets/minecraft/textures/block/acacia_sapling.png",
   "assets/minecraft/textures/block/birch_sapling.png",
   "assets/minecraft/textures/block/cherry_sapling.png",
   "assets/minecraft/textures/block/dark_oak_sapling.png",
   "assets/minecraft/textures/block/jungle_sapling.png",
+  "assets/minecraft/textures/block/mangrove_propagule.png",
   "assets/minecraft/textures/block/mangrove_propagule_hanging.png",
   "assets/minecraft/textures/block/oak_sapling.png",
   "assets/minecraft/textures/block/pale_oak_sapling.png",
   "assets/minecraft/textures/block/spruce_sapling.png",
+  "assets/minecraft/textures/item/mangrove_propagule.png",
 ];
 
 export const Saplings = {
