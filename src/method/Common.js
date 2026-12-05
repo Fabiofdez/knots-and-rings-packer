@@ -39,9 +39,9 @@ export const Common = {
 
       Templates.MODELS.LOG.defineFor(wood);
       Templates.MODELS.WOOD.defineFor(wood);
-    });
 
-    console.log(`...updated '${wood.id}' wood type`);
+      console.log(`...updated '${wood.id}' wood type`);
+    });
   },
 
   updateAll(woodSet = []) {

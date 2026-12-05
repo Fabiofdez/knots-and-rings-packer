@@ -99,12 +99,17 @@ export const WoodTypes = {
 
   /** @param {{ id: WoodType }} wood */
   hasCustomSides(wood) {
-    return customProperties[wood.id]?.customSides;
+    return !!customProperties[wood.id]?.customSides;
   },
 
   /** @param {{ id: WoodType }} wood */
   conditionalOverlay(wood) {
     return customProperties[wood.id]?.conditionalOverlay;
+  },
+
+  /** @param {{ id: WoodType }} wood */
+  customSaplingProps(wood) {
+    return customProperties[wood.id]?.sapling || {};
   },
 };
 
@@ -114,6 +119,7 @@ export const WoodTypes = {
  *   noVariants?: boolean;
  *   customSides?: boolean;
  *   conditionalOverlay?: { conditionName: string; overlayTexture: string };
+ *   sapling?: { customTrunks?: true };
  * }} WoodProperties
  *
  * @type {{ [Key in WoodType]?: WoodProperties }}

@@ -39,6 +39,10 @@ export const LOGGER = {
     exit(1);
   },
 
+  softErr(msg = "") {
+    console.error(`ERROR: ${msg}\n`);
+  },
+
   warn(msg = "") {
     console.log(`WARNING: ${msg}\n`);
   },

@@ -44,7 +44,7 @@ export const ARG_OPTIONS = [
     fn: () => LOGGER.options(),
   },
   {
-    cmds: ["-u", "--update-log"],
+    cmds: ["-u", "--update-wood"],
     args: ["WOOD_TYPE", METHOD],
     fn: (woodType, method) => updateWood(woodType, method),
   },

@@ -494,6 +494,7 @@ export const SpriteMaker = {
       const woodTextures = `${Dir.MOD.textures(Packs.SAPLINGS)}/item`;
       const outFile = `${woodTextures}/${wood.seedAsset()}.png`;
 
+      execSync(`mkdir -p ${woodTextures}`);
       execSync(`cp ${spritesPath}/${wood.typeAsset}.png ${outFile}`);
     },
   },
@@ -513,6 +514,7 @@ function hasSprites(dir, wood, mapping) {
   if (exists) return true;
 
   if (mapping.has(wood.id)) {
+    LOGGER.softErr(`Asset missing for ${wood.typeAsset} in ${dir}`);
     mapping.set(wood.id, false);
   }
 

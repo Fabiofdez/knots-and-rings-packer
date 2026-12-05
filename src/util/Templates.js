@@ -168,13 +168,13 @@ function saplingModel(wood, modelSuffix = "") {
  * @param {string} modelId
  */
 function saplingTexture(wood, modelId) {
-  const typeAssetId = wood.resId(wood.typeAsset);
+  const typeResId = wood.resId(wood.type);
 
   if (wood.type === "mangrove" && modelId.includes("root")) {
-    return `${typeAssetId}_sapling`;
+    return `${typeResId}_sapling`;
   }
 
-  return typeAssetId;
+  return typeResId;
 }
 
 /** @type {TemplateProvider} */
@@ -184,6 +184,9 @@ const build = (T) => ({
     if (T.replacer instanceof Function) replacer = T.replacer(wood);
 
     const outFile = T.output instanceof Function ? T.output(wood) : T.output;
+    const outDir = outFile.replace(/\/[^\/]*$/, "");
+
+    execSync(`mkdir -p ${outDir}`);
     execSync(`cp ${Ctx.WORK_DIR}/templates/${T.baseFile} ${outFile}`);
 
     let content = readFileSync(outFile).toLocaleString();
@@ -264,6 +267,12 @@ const Models = {
       const resolveForWood = (output = "") => saplingModel(wood, output);
 
       templates
+        .filter(([template]) => {
+          const customProps = WoodTypes.customSaplingProps(wood);
+          if (customProps?.customTrunks) return !template.includes("trunk");
+
+          return true;
+        })
         .map(([template, model, idx]) => ({
           template,
           model: resolveForWood(model),
@@ -348,7 +357,7 @@ export const Templates = {
       // prettier-ignore
       output: (wood) => `${wood.blockstates(Packs.SAPLINGS)}/${wood.saplingAsset()}.json`,
       replacer: (wood) => [
-        { regex: /TEMPLATE_SAPLING/g, value: wood.resId(wood.typeAsset) },
+        { regex: /TEMPLATE_SAPLING/g, value: wood.resId(wood.type) },
       ],
     }),
 
@@ -357,7 +366,7 @@ export const Templates = {
       // prettier-ignore
       output: (wood) => `${Dir.MOD.blockstates(Packs.SAPLINGS)}/${wood.saplingAsset()}_stem.json`,
       replacer: (wood) => [
-        { regex: /TEMPLATE_SAPLING/g, value: wood.resId(wood.typeAsset) },
+        { regex: /TEMPLATE_SAPLING/g, value: wood.resId(wood.type) },
       ],
     }),
 
@@ -421,9 +430,9 @@ export const Templates = {
       output: (wood) => `${wood.models(Packs.SAPLINGS)}/block/${model}.json`,
       replacer: (wood) => [
         { regex: /TEMPLATE_WOOD/g, value: saplingTexture(wood, model) },
+        { regex: /IDX_0/g, value: combo[0] },
         { regex: /IDX_1/g, value: combo[1] },
         { regex: /IDX_2/g, value: combo[2] },
-        { regex: /IDX/g, value: combo[0] },
       ],
     })),
 
@@ -432,9 +441,9 @@ export const Templates = {
       output: `${Dir.MOD.models(Packs.SAPLINGS)}/block/${model}.json`,
       replacer: (wood) => [
         { regex: /TEMPLATE_WOOD/g, value: wood.type },
+        { regex: /IDX_0/g, value: combo[0] },
         { regex: /IDX_1/g, value: combo[1] },
         { regex: /IDX_2/g, value: combo[2] },
-        { regex: /IDX/g, value: combo[0] },
       ],
     })),
 

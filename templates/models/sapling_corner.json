@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/template_sunken_cross_corner",
   "textures": {
-    "cross": "TEMPLATE_WOOD_saplingIDX"
+    "cross": "TEMPLATE_WOOD_saplingIDX_0"
   }
 }
